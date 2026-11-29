@@ -25,6 +25,7 @@ jobs:
   fmt:
     runs-on: ubuntu-latest
     name: stable / fmt
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # tag=v7.0.1
         with:
@@ -39,6 +40,7 @@ jobs:
   clippy:
     runs-on: ubuntu-latest
     name: ${{ matrix.toolchain }} / clippy
+    timeout-minutes: 20
     permissions:
       contents: read
       checks: write
@@ -64,6 +66,7 @@ jobs:
   semver:
     runs-on: ubuntu-latest
     name: semver
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # tag=v7.0.1
         with:
@@ -81,6 +84,7 @@ jobs:
     # API be documented as only available in some specific platforms.
     runs-on: ubuntu-latest
     name: nightly / doc
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # tag=v7.0.1
         with:
@@ -98,6 +102,7 @@ jobs:
     # which is required for feature unification
     runs-on: ubuntu-latest
     name: ubuntu / stable / features
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # tag=v7.0.1
         with:
@@ -123,6 +128,7 @@ jobs:
       matrix:
         msrv: ["1.60.0"]
     name: ubuntu / ${{ matrix.msrv }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # tag=v7.0.1
         with:
@@ -175,6 +181,7 @@ jobs:
     # check that benchmark/ workspace compiles
     runs-on: ubuntu-latest
     name: ubuntu / benchmark / stable
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # tag=v7.0.1
         with:
